@@ -1,5 +1,6 @@
-import type { Checkup } from '../types.ts'
+import type { Checkup, DrinkType, FoodItem, Settings } from '../types.ts'
 import { db, newId } from './db.ts'
+import { DEFAULT_SETTINGS } from './seed.ts'
 
 export async function addDrinkLog(date: string, drinkTypeId: string, volumeMl: number) {
   await db.drinkLogs.add({ id: newId(), date, drinkTypeId, volumeMl, createdAt: Date.now() })
@@ -42,4 +43,33 @@ export async function saveCheckup(checkup: Checkup) {
 
 export async function deleteCheckup(id: string) {
   await db.checkups.delete(id)
+}
+
+export async function saveSettings(patch: Partial<Settings>) {
+  const cur = await db.settings.get('app')
+  await db.settings.put({ ...DEFAULT_SETTINGS, ...cur, ...patch, id: 'app' })
+}
+
+/** sortOrder が負なら新規として末尾に追加する */
+export async function saveDrinkType(t: DrinkType) {
+  const sortOrder = t.sortOrder >= 0 ? t.sortOrder : ((await db.drinkTypes.orderBy('sortOrder').last())?.sortOrder ?? -1) + 1
+  await db.drinkTypes.put({ ...t, sortOrder })
+}
+
+export async function saveFoodItem(f: FoodItem) {
+  const sortOrder = f.sortOrder >= 0 ? f.sortOrder : ((await db.foodItems.orderBy('sortOrder').last())?.sortOrder ?? -1) + 1
+  await db.foodItems.put({ ...f, sortOrder })
+}
+
+/** 記録で使われていなければ削除する。使われていれば件数を返して削除しない */
+export async function deleteDrinkTypeIfUnused(id: string): Promise<number> {
+  const used = await db.drinkLogs.where('drinkTypeId').equals(id).count()
+  if (used === 0) await db.drinkTypes.delete(id)
+  return used
+}
+
+export async function deleteFoodItemIfUnused(id: string): Promise<number> {
+  const used = await db.foodLogs.where('foodId').equals(id).count()
+  if (used === 0) await db.foodItems.delete(id)
+  return used
 }

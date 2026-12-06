@@ -27,17 +27,4 @@
   gap: 16px;
 }
 
-.placeholder {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 32px 16px;
-  text-align: center;
-  color: var(--muted);
-}
-
-.placeholderIcon {
-  font-size: 2.5rem;
-}
-
 .loading { color: var(--muted); text-align: center; }

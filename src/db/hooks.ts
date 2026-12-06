@@ -63,3 +63,8 @@ export function useEarliestDate() {
     return dates.length ? dates.sort()[0] : null
   })
 }
+
+/** 設定の行（読み込み中は undefined。既定値で埋めない） */
+export function useSettingsRow() {
+  return useLiveQuery(async () => (await db.settings.get('app')) ?? null)
+}
