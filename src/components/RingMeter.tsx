@@ -5,16 +5,17 @@ interface Props {
   label: string
   pct: number
   detail: string // 例: 14.0g / 20g
+  size?: 'md' | 'lg'
 }
 
 const R = 52
 const C = 2 * Math.PI * R
 
-export function RingMeter({ label, pct, detail }: Props) {
+export function RingMeter({ label, pct, detail, size = 'md' }: Props) {
   const level = loadLevel(pct)
   const shown = Math.min(pct, 100) / 100
   return (
-    <figure className={`${styles.meter} ${styles[level]}`}>
+    <figure className={`${styles.meter} ${styles[level]} ${size === 'lg' ? styles.lg : ''}`}>
       <svg viewBox="0 0 120 120" className={styles.svg} role="img" aria-label={`${label} ${Math.round(pct)}%`}>
         <circle cx="60" cy="60" r={R} className={styles.track} />
         <circle

@@ -1,0 +1,73 @@
+.screen { display: flex; flex-direction: column; gap: 16px; }
+.loading { color: var(--muted); text-align: center; }
+
+.toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border-radius: 12px;
+  background: #e6e9ed;
+}
+.toggleBtn {
+  border: 0;
+  background: none;
+  border-radius: 9px;
+  padding: 8px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.toggleOn { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgb(0 0 0 / 0.12); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.heading { margin: 0 0 10px; font-size: 1rem; }
+
+.breakdown { margin-top: 16px; display: flex; flex-direction: column; gap: 14px; }
+
+.row { display: flex; flex-direction: column; gap: 4px; }
+.rowHead { display: flex; justify-content: space-between; align-items: baseline; }
+.rowLabel { font-weight: 600; }
+.rowPct { font-weight: 700; }
+.rowPct small { font-size: 0.6875rem; }
+.rowDetail { font-size: 0.75rem; color: var(--muted); }
+
+.bar { height: 8px; border-radius: 999px; background: var(--border); overflow: hidden; }
+.barFill { height: 100%; border-radius: 999px; transition: width 0.4s ease; }
+
+.ok { color: var(--green); }
+.near { color: var(--yellow); }
+.over { color: var(--red); }
+.barFill.ok { background: var(--green); }
+.barFill.near { background: var(--yellow); }
+.barFill.over { background: var(--red); }
+
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+}
+.statLabel { font-size: 0.8125rem; color: var(--muted); }
+.statValue { font-size: 1.75rem; font-weight: 700; line-height: 1.3; }
+.statValue small { font-size: 0.8125rem; font-weight: 400; color: var(--muted); }
+.statWarn { color: var(--red); }
+
+.empty { margin: 0; color: var(--muted); font-size: 0.875rem; }
+
+.uric { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.uricMain { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.uricValue { font-size: 2rem; font-weight: 700; line-height: 1.2; }
+.uricValue small { font-size: 0.875rem; font-weight: 400; color: var(--muted); }
+.delta { font-weight: 700; color: var(--muted); }
+.delta small { font-weight: 400; font-size: 0.75rem; }
+.up { color: var(--red); }
+.down { color: var(--green); }
+.uricDate { font-size: 0.75rem; color: var(--muted); }

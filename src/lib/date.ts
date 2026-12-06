@@ -27,3 +27,9 @@ export function formatDateJa(key: string): string {
   const d = parseKey(key)
   return `${d.getMonth() + 1}月${d.getDate()}日（${WEEKDAYS[d.getDay()]}）`
 }
+
+/** 例: 2026年4月10日 */
+export function formatDateJaYear(key: string): string {
+  const d = parseKey(key)
+  return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`
+}

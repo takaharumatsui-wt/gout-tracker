@@ -36,3 +36,18 @@ export function useFoodUsageCounts() {
     return counts
   })
 }
+
+/** start〜end（両端含む）の記録 */
+export function useLogsBetween(start: string, end: string) {
+  return useLiveQuery(
+    async () => ({
+      drinks: await db.drinkLogs.where('date').between(start, end, true, true).toArray(),
+      foods: await db.foodLogs.where('date').between(start, end, true, true).toArray(),
+    }),
+    [start, end],
+  )
+}
+
+export function useCheckups() {
+  return useLiveQuery(() => db.checkups.toArray())
+}
