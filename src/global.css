@@ -1,0 +1,28 @@
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --text: #1c2128;
+  --muted: #656d76;
+  --border: #d8dee4;
+  --primary: #1f6feb;
+  --green: #1a7f37;
+  --yellow: #bf8700;
+  --orange: #d1580b;
+  --red: #cf222e;
+  --tabbar-h: 60px;
+  color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root { margin: 0; min-height: 100%; }
+
+body { overscroll-behavior-y: none; }
+
+button { font: inherit; color: inherit; }
