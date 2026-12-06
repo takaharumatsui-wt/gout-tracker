@@ -1,0 +1,25 @@
+.row {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--red);
+}
+
+.delete {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 80px;
+  border: 0;
+  background: var(--red);
+  color: #fff;
+  font-weight: 700;
+}
+
+.content {
+  position: relative;
+  background: var(--surface);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.2s ease;
+}

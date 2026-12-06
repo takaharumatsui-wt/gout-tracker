@@ -2,11 +2,11 @@ import { useState } from 'react'
 import styles from './App.module.css'
 import { Disclaimer } from './components/Disclaimer.tsx'
 import { TabBar } from './components/TabBar.tsx'
+import { TodayScreen } from './screens/TodayScreen.tsx'
 import { TABS, type TabId } from './tabs.ts'
 
-// 各画面は M2 以降で実装する。M1 では枠組み（タブ・注記・PWA）のみ。
-const PLANNED: Record<TabId, string> = {
-  today: 'お酒・食事のワンタップ記録（M2 で実装予定）',
+// 未実装の画面（M3 以降で実装する）
+const PLANNED: Record<Exclude<TabId, 'today'>, string> = {
   dashboard: '7日／30日の負荷スコア（M3 で実装予定）',
   trend: '尿酸値と生活負荷の推移グラフ（M4 で実装予定）',
   checkup: '健診結果の一覧と入力（M4 で実装予定）',
@@ -24,12 +24,16 @@ export default function App() {
       </header>
 
       <main className={styles.main}>
-        <section className={styles.placeholder}>
-          <span className={styles.placeholderIcon} aria-hidden>
-            {current.icon}
-          </span>
-          <p>{PLANNED[tab]}</p>
-        </section>
+        {tab === 'today' ? (
+          <TodayScreen />
+        ) : (
+          <section className={styles.placeholder}>
+            <span className={styles.placeholderIcon} aria-hidden>
+              {current.icon}
+            </span>
+            <p>{PLANNED[tab]}</p>
+          </section>
+        )}
         <Disclaimer />
       </main>
 

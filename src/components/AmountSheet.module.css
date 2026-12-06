@@ -1,0 +1,60 @@
+.form { display: flex; flex-direction: column; gap: 14px; }
+
+.inputRow { display: flex; align-items: center; gap: 10px; }
+
+.bump {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  font-size: 1.5rem;
+}
+
+.field {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 6px 12px;
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  text-align: right;
+  font: inherit;
+  font-size: 1.75rem; /* 16px 以上にして iOS の自動ズームを防ぐ */
+  font-weight: 700;
+  background: transparent;
+}
+.unit { color: var(--muted); }
+
+.presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.preset {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.875rem;
+}
+.presetOn { border-color: var(--primary); color: var(--primary); font-weight: 600; }
+
+.describe { margin: 0; color: var(--muted); font-size: 0.875rem; text-align: center; }
+
+.submit {
+  border: 0;
+  border-radius: 12px;
+  padding: 14px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+}
+.submit:disabled { opacity: 0.4; }
