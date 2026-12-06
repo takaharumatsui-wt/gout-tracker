@@ -1,3 +1,4 @@
+import type { Checkup } from '../types.ts'
 import { db, newId } from './db.ts'
 
 export async function addDrinkLog(date: string, drinkTypeId: string, volumeMl: number) {
@@ -33,4 +34,12 @@ export async function requestPersistentStorage() {
   } catch {
     // 非対応ブラウザでは何もしない
   }
+}
+
+export async function saveCheckup(checkup: Checkup) {
+  await db.checkups.put(checkup)
+}
+
+export async function deleteCheckup(id: string) {
+  await db.checkups.delete(id)
 }

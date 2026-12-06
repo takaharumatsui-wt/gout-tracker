@@ -1,0 +1,58 @@
+.screen { display: flex; flex-direction: column; gap: 16px; padding-bottom: 64px; }
+.loading { color: var(--muted); text-align: center; }
+
+.empty {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px 16px;
+  text-align: center;
+}
+.empty p { margin: 0; }
+.emptyHint { margin-top: 4px !important; font-size: 0.8125rem; color: var(--muted); }
+
+.list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+
+.row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  text-align: left;
+}
+.rowMain { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+.date { font-weight: 600; }
+.med { font-size: 0.6875rem; color: var(--primary); }
+.rowValue { display: flex; flex-direction: column; align-items: flex-end; flex: none; }
+.value { font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+.value small { font-size: 0.75rem; font-weight: 400; color: var(--muted); }
+.delta { font-size: 0.8125rem; font-weight: 700; color: var(--muted); }
+.up { color: var(--red); }
+.down { color: var(--green); }
+
+/* 主要ボタンは片手で押せるよう画面下（タブバーのすぐ上）に置く */
+.actionBar {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 10px);
+  width: calc(100% - 32px);
+  max-width: calc(430px - 32px);
+  z-index: 2;
+}
+.add {
+  width: 100%;
+  border: 0;
+  border-radius: 14px;
+  padding: 14px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  box-shadow: 0 4px 12px rgb(31 111 235 / 0.3);
+}

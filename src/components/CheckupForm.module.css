@@ -1,0 +1,75 @@
+.form { display: flex; flex-direction: column; gap: 12px; }
+
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.label { font-size: 0.8125rem; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.required {
+  font-size: 0.625rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--red);
+  color: #fff;
+}
+
+.inputWrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0 10px;
+  background: var(--surface);
+}
+.invalid { border-color: var(--red); }
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  padding: 10px 0;
+  font: inherit;
+  font-size: 1rem; /* iOS の自動ズーム防止 */
+  background: transparent;
+}
+.unit { font-size: 0.6875rem; color: var(--muted); white-space: nowrap; }
+.error { font-size: 0.75rem; color: var(--red); }
+
+.section {
+  margin: 4px 0 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.bmi { margin: -4px 0 0; font-size: 0.8125rem; color: var(--muted); }
+
+.check { display: flex; align-items: center; gap: 8px; font-size: 0.9375rem; }
+.check input { width: 20px; height: 20px; }
+
+.textarea {
+  font: inherit;
+  font-size: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  resize: vertical;
+}
+
+.submit {
+  border: 0;
+  border-radius: 12px;
+  padding: 14px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+}
+.delete {
+  border: 0;
+  background: none;
+  color: var(--red);
+  padding: 8px;
+  font-size: 0.875rem;
+}

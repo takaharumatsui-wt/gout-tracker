@@ -51,3 +51,15 @@ export function useLogsBetween(start: string, end: string) {
 export function useCheckups() {
   return useLiveQuery(() => db.checkups.toArray())
 }
+
+/** 最も古い記録日（飲酒・食事・健診）。記録がなければ undefined */
+export function useEarliestDate() {
+  return useLiveQuery(async () => {
+    const dates = [
+      (await db.drinkLogs.orderBy('date').first())?.date,
+      (await db.foodLogs.orderBy('date').first())?.date,
+      (await db.checkups.orderBy('date').first())?.date,
+    ].filter((d): d is string => !!d)
+    return dates.length ? dates.sort()[0] : null
+  })
+}

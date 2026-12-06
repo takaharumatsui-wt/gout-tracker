@@ -1,0 +1,79 @@
+.screen { display: flex; flex-direction: column; gap: 16px; }
+.loading { color: var(--muted); text-align: center; }
+
+.toggle {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 3px;
+  border-radius: 12px;
+  background: #e6e9ed;
+}
+.toggleBtn {
+  border: 0;
+  background: none;
+  border-radius: 9px;
+  padding: 8px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.toggleOn { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgb(0 0 0 / 0.12); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 12px;
+}
+
+.chartHead { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.seriesSwitch { display: flex; gap: 6px; }
+.chip {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.8125rem;
+}
+.chipOn { border-color: var(--primary); background: #e7f0ff; color: var(--primary); font-weight: 600; }
+.granularity { font-size: 0.6875rem; color: var(--muted); }
+
+.legend {
+  list-style: none;
+  margin: 10px 0 4px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 0.6875rem;
+  color: var(--muted);
+}
+.legend li { display: flex; align-items: center; gap: 4px; }
+.legendBar { width: 10px; height: 10px; border-radius: 2px; }
+.legendLine { width: 14px; height: 2px; }
+.legendRef { width: 14px; border-top: 2px dashed #cf222e; }
+
+.chart { margin: 0 -4px; user-select: none; -webkit-user-select: none; }
+.chart :global(.recharts-surface) { outline: none; }
+.dot { cursor: pointer; }
+
+.note { margin: 6px 0 0; font-size: 0.75rem; color: var(--muted); text-align: center; }
+
+.tooltip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.75rem;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.12);
+}
+.tooltipTitle { color: var(--muted); }
+
+.detailHead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.heading { margin: 0; font-size: 1rem; }
+.close {
+  border: 0;
+  background: var(--bg);
+  border-radius: 999px;
+  width: 28px;
+  height: 28px;
+}
